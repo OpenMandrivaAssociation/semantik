@@ -4,11 +4,11 @@
 Summary:	Mindmapping-like tool
 Name:		semantik
 Version:	1.2.11
-Release:	1
+Release:	2
 Epoch:		1
 License:	GPLv3+
 Group:		Office
-Url:		https://waf.io/semantik/
+Url:		https://waf.io/semantik.html
 Source0:	https://waf.io/semantik-%{version}.tar.bz2
 Source10:	%{name}.rpmlintrc
 BuildRequires:	imagemagick
