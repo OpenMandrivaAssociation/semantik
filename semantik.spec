@@ -15,6 +15,7 @@ BuildRequires:	imagemagick
 BuildRequires:	libxml2-utils
 BuildRequires:	pkgconfig(python)
 BuildRequires:	qmake5
+BuildRequires:	qt5-linguist-tools
 BuildRequires:	extra-cmake-modules-plasma5
 BuildRequires:	cmake(ECM)
 BuildRequires:	cmake(Qt5WebEngineWidgets)
