@@ -14,6 +14,8 @@ Source10:	%{name}.rpmlintrc
 BuildRequires:	imagemagick
 BuildRequires:	libxml2-utils
 BuildRequires:	pkgconfig(python)
+BuildRequires:	qmake5
+BuildRequires:	extra-cmake-modules-plasma5
 BuildRequires:	cmake(ECM)
 BuildRequires:	cmake(Qt5WebEngineWidgets)
 BuildRequires:	cmake(Qt5Svg)
@@ -55,17 +57,16 @@ other free operating systems.
 
 %prep
 %setup -q
-%autopatch -p1
 
 %build
 export CXXFLAGS="%{optflags}"
 export LINKFLAGS="%{ldflags}"
 python waf configure \
 	--qtdir=%{_libdir}/qt5 \
-	--qtlibs=%_qt5_libdir \
-	--qtbin=%_qt5_bindir \
-	--prefix=%{_kde5_prefix} \
-	--icons=%{_kde5_iconsdir} \
+	--qtlibs=%{_libdir} \
+	--qtbin=%{_libdir}/qt5/bin \
+	--prefix=%{_prefix} \
+	--icons=%{_datadir}/icons \
 
 python waf build --verbose
 
