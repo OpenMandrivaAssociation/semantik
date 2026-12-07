@@ -13,8 +13,7 @@ Source0:	https://waf.io/semantik-%{version}.tar.bz2
 Source10:	%{name}.rpmlintrc
 BuildRequires:	imagemagick
 BuildRequires:	libxml2-utils
-BuildRequires:	pkgconfig(python3)
-BuildRequires:	python2
+BuildRequires:	pkgconfig(python)
 BuildRequires:	cmake(ECM)
 BuildRequires:	cmake(Qt5WebEngineWidgets)
 BuildRequires:	cmake(Qt5Svg)
@@ -61,17 +60,17 @@ other free operating systems.
 %build
 export CXXFLAGS="%{optflags}"
 export LINKFLAGS="%{ldflags}"
-python2 waf configure \
+python waf configure \
 	--qtdir=%{_libdir}/qt5 \
 	--qtlibs=%_qt5_libdir \
 	--qtbin=%_qt5_bindir \
 	--prefix=%{_kde5_prefix} \
 	--icons=%{_kde5_iconsdir} \
 
-python2 waf build --verbose
+python waf build --verbose
 
 %install
-python2 waf install --destdir=%{buildroot}
+python waf install --destdir=%{buildroot}
 
 #useless .so
 rm -f %{buildroot}/%{_kde5_libdir}/libsemantik.so
